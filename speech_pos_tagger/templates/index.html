@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Speech POS Tagger — AI Mini Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <div>
+          <div class="logo-title">LexiVoice</div>
+          <div class="logo-sub">Speech · POS Tagging · NLP</div>
+        </div>
+      </div>
+      <div class="header-badge">AI Mini Project</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-label">Natural Language Processing</div>
+      <h1 class="hero-title">
+        Speak.<br/>
+        <span class="accent">Understand.</span><br/>
+        Analyze.
+      </h1>
+      <p class="hero-desc">
+        Convert spoken language to text, then dissect every word with
+        Part-of-Speech tagging powered by NLTK.
+      </p>
+    </section>
+
+    <!-- Input Panel -->
+    <section class="panel input-panel">
+      <div class="panel-header">
+        <span class="panel-num">01</span>
+        <span class="panel-title">Input</span>
+        <div class="mic-status" id="micStatus">● IDLE</div>
+      </div>
+
+      <div class="mic-zone" id="micZone">
+        <button class="mic-btn" id="micBtn" title="Start/Stop Recording">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+        <div class="wave-bars" id="waveBars">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="mic-hint" id="micHint">Click the microphone to start speaking</div>
+      </div>
+
+      <div class="or-divider"><span>or type below</span></div>
+
+      <textarea
+        id="textInput"
+        placeholder="Type or paste text here, e.g. 'The quick brown fox jumps over the lazy dog.'"
+        rows="4"
+      ></textarea>
+
+      <div class="action-row">
+        <button class="btn-primary" id="analyzeBtn">
+          <span>Analyze Text</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+        <button class="btn-ghost" id="clearBtn">Clear</button>
+      </div>
+    </section>
+
+    <!-- Stats Row -->
+    <div class="stats-row" id="statsRow" style="display:none">
+      <div class="stat-card">
+        <div class="stat-value" id="statWords">0</div>
+        <div class="stat-label">Words</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statSents">0</div>
+        <div class="stat-label">Sentences</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statTags">0</div>
+        <div class="stat-label">Unique Tags</div>
+      </div>
+    </div>
+
+    <!-- Output Panel -->
+    <section class="panel output-panel" id="outputPanel" style="display:none">
+      <div class="panel-header">
+        <span class="panel-num">02</span>
+        <span class="panel-title">Tagged Output</span>
+        <button class="copy-btn" id="copyBtn" title="Copy results">⧉ Copy</button>
+      </div>
+      <div class="tagged-text" id="taggedText"></div>
+    </section>
+
+    <!-- Summary Panel -->
+    <section class="panel summary-panel" id="summaryPanel" style="display:none">
+      <div class="panel-header">
+        <span class="panel-num">03</span>
+        <span class="panel-title">POS Distribution</span>
+      </div>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </section>
+
+    <!-- Legend -->
+    <section class="panel legend-panel" id="legendPanel" style="display:none">
+      <div class="panel-header">
+        <span class="panel-num">04</span>
+        <span class="panel-title">Full POS Legend</span>
+        <button class="toggle-legend" id="toggleLegend">Show ▾</button>
+      </div>
+      <div class="legend-grid" id="legendGrid" style="display:none"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>LexiVoice &mdash; Speech-to-Text POS Tagger</div>
+    <div>Built with Python · Flask · NLTK · Web Speech API</div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

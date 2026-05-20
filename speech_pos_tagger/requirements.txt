@@ -1,0 +1,9 @@
+flask==3.0.3
+nltk==3.8.1
+
+
+
+C:\Users\HP\AppData\Local\Programs\Python\Python310\python.exe -m pip install flask nltk
+
+
+C:\Users\HP\AppData\Local\Programs\Python\Python310\python.exe app.py
